@@ -1,0 +1,39 @@
+@import "tailwindcss";
+
+/* Design tokens from orexmine.vercel.app (cool paper, ink, terracotta accent). */
+@theme {
+  --color-bg: #f8f9fb;
+  --color-surface: #ffffff;
+  --color-soft: #eef0f3;
+  --color-text: #0f1a17;
+  --color-ink: #0f1a17;
+  --color-muted: #55625c;
+  --color-accent: #a2582a;
+  --color-accent-soft: #f6ebe1;
+  --color-amber: #93501f;
+  --color-divider: #d3dbd3;
+  --color-qc: #7fd4ba;
+
+  --font-body: var(--font-mulish), ui-sans-serif, system-ui, sans-serif;
+  --font-heading: var(--font-montserrat), ui-sans-serif, system-ui, sans-serif;
+}
+
+body {
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-body);
+}
+
+/* Every <select> gets a custom chevron with room to breathe — the native arrow
+   hugs the border and can't be spaced with padding. Unlayered, so it overrides
+   Tailwind's px-* right padding; applies repo-wide so new selects inherit it. */
+select {
+  appearance: none;
+  -webkit-appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%2355625c' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 6l4 4 4-4'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 0.7rem center;
+  background-size: 0.7rem;
+  padding-right: 2rem;
+}
+
